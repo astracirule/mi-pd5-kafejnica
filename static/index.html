@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kafejnīca „Pupiņa”</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="galvene">
+    <h1>Kafejnīca „Pupiņa”</h1>
+    <p class="apaksvirsraksts">Pasūti telefonā un pārbaudi, vai pasūtījums ir gatavs.</p>
+  </header>
+
+  <main class="saturs">
+    <!-- Ēdienkarte: saturu ielādē app.js no GET /api/edieni -->
+    <section id="edienkarte" class="karte">
+      <h2>Ēdienkarte</h2>
+      <div id="edienu-saraksts">
+        <p class="info">Ielādē ēdienkarti…</p>
+      </div>
+    </section>
+
+    <!-- Pasūtījuma forma: nosūta POST /api/pasutijumi -->
+    <form id="pasutijuma-forma" class="karte" novalidate>
+      <h2>Tavs pasūtījums</h2>
+      <label for="klients">Tavs vārds</label>
+      <input id="klients" name="klients" type="text" maxlength="40" autocomplete="given-name"
+             placeholder="Piemēram, Marta">
+      <p class="kopa">Kopā: <span id="kopsumma">0,00 €</span></p>
+      <button type="submit" class="poga">Pasūtīt</button>
+      <p id="pasutijuma-zinojums" class="zinojums" role="status" aria-live="polite"></p>
+    </form>
+
+    <!-- Statusa pārbaude: izsauc GET /api/pasutijumi/<id> -->
+    <section id="statuss" class="karte">
+      <h2>Pasūtījuma statuss</h2>
+      <form id="statusa-forma" class="statusa-forma" novalidate>
+        <label for="pasutijuma-nr">Pasūtījuma numurs</label>
+        <div class="statusa-rinda">
+          <input id="pasutijuma-nr" type="number" min="1" step="1" inputmode="numeric" placeholder="Nr.">
+          <button type="submit" class="poga">Pārbaudīt</button>
+        </div>
+      </form>
+      <div id="statusa-rezultats" class="statusa-rezultats" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
