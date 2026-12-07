@@ -1,9 +1,9 @@
 /* Kafejnīcas „Pupiņa” lapas izskats */
 
 :root {
-  --galvena: #33658a;        /* galvenā krāsa: virsraksti, pogas */
-  --galvena-tumsaka: #33658a;
-  --fons: #f2f2f2;           /* lapas fons */
+  --galvena: #6f4e37;        /* S1: galvenā krāsa – kafijas brūna */
+  --galvena-tumsaka: #4e3626; /* S1: tumšāka brūnā pogām, kad pele ir virs tām */
+  --fons: #faf6f1;           /* S1: gaiši krēmīgs lapas fons */
   --karte: #ffffff;          /* sadaļu fons */
   --teksts: #222222;
   --peleks: #666666;
@@ -137,7 +137,9 @@ label {
   color: #ffffff;
   background: var(--galvena);
   border: none;
+  border-radius: 8px;        /* S1: noapaļoti stūri */
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
 .poga:hover,
@@ -192,4 +194,28 @@ label {
 
 .info {
   color: var(--peleks);
+}
+
+/* S1: šaurā ekrānā (līdz 600 px) daudzuma lauks ir zem ēdiena nosaukuma */
+@media (max-width: 600px) {
+  .ediens {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "nosaukums cena"
+      "daudzums  .";
+    row-gap: 0.35rem;
+  }
+
+  .ediena-nosaukums {
+    grid-area: nosaukums;
+  }
+
+  .ediena-cena {
+    grid-area: cena;
+  }
+
+  input.daudzums {
+    grid-area: daudzums;
+    width: 5rem;
+  }
 }
